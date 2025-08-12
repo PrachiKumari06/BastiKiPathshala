@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basti Ki Pathshala</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #222222;
+            --secondary: #D4AF37;
+            --accent: #AB2B30;
+            --light: #FFFFFF;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, rgba(34, 34, 34, 0.9) 100%);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+        }
+        
+        .transition-all {
+            transition: all 0.3s ease;
+        }
+        
+        input:focus, textarea:focus {
+            outline: 2px solid var(--secondary);
+            outline-offset: 2px;
+        }
+        
+        /* QR code pulse animation */
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(180, 145, 5, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(180, 145, 5, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(180, 145, 5, 0); }
+        }
+        
+        .qr-pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body class="font-sans bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-3">
+            <div class="flex items-center justify-between">
+                <a href="#" class="flex items-center space-x-2">
+                    <img src="https://bastikipathshala.org/wp-content/uploads/2024/02/Basti_Ki_Pathshala-_Official_Logo-removebg-preview.png"  class="h-10 w-10">
+                    <span class="text-xl font-bold text-gray-800">Basti Ki PathShala</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#features" class="text-gray-700 hover:text-amber-700 transition-all">Home</a>
+                    <a href="#features" class="text-gray-700 hover:text-amber-700 transition-all">How We Works</a>
+                    <a href="#about" class="text-gray-700 hover:text-amber-700 transition-all">About Us</a>
+                    <a href="#contact" class="text-gray-700 hover:text-amber-700 transition-all">Volunteer</a>
+                    <button class="bg-amber-700 text-white px-4 py-2 rounded-md hover:bg-amber-800 transition-all">Donate Now</button>
+                </div>
+                
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+            
+            <!-- Mobile menu -->
+            <div id="mobile-menu" class="hidden md:hidden mt-4 pb-4">
+                <a href="#features" class="block py-2 text-gray-700 hover:text-amber-700">Home</a>
+                <a href="#features" class="block py-2 text-gray-700 hover:text-amber-700">How We Works</a>
+                <a href="#about" class="block py-2 text-gray-700 hover:text-amber-700">About Us</a>
+                <a href="#contact" class="block py-2 text-gray-700 hover:text-amber-700">Volunteer</a>
+                <button class="w-full mt-2 bg-amber-700 text-white px-4 py-2 rounded-md hover:bg-amber-800 transition-all">Donate Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-gradient text-white">
+        <div class="container mx-auto px-6 py-20 md:py-28">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 animate-fade-in">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">Together, let’s make a difference with <span class="text-amber-300">Basti Ki Pathshala Foundation</span></h1>
+                    <p class="text-xl mb-8 text-gray-200">Take action today and be a part of the change!</p>
+                    <div class="flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-4">
+                        <button class="bg-amber-600 hover:bg-amber-700 text-white px-6 py-3 rounded-md font-medium transition-all">Join Us</button>
+                        <button class="bg-white hover:bg-gray-100 text-gray-800 px-6 py-3 rounded-md font-medium transition-all">Donate</button>
+                    </div>
+                </div>
+                <div class="md:w-1/2 animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="relative bg-white p-4 rounded-lg shadow-xl">
+                        <img src="https://bastikipathshala.org/wp-content/uploads/2024/02/image-scaled.jpg"  class="w-full rounded-md">
+                        
+                        <div class="absolute -bottom-5 -right-5 bg-white p-3 rounded-lg shadow-lg">
+                            <div class="qr-pulse bg-white p-2 rounded">
+                                <img src="https://bastikipathshala.org/wp-content/uploads/2024/02/Basti-Ki-Pathshala-Official-Logo.jpg" class="h-20 w-20">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">How We Work <span class="text-amber-700">As A Team</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">we are a movement for change</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md border border-gray-100 transition-all">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-book-open-reader text-amber-700 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Bringing Education to the Doorstep</h3>
+                    <p class="text-gray-600">We set up learning spaces within slum communities, ensuring children have easy access to quality education without barriers like distance or cost.</p>
+                </div>
+                
+                <!-- Feature 2 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md border border-gray-100 transition-all">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-graduation-cap text-amber-700 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Holistic Learning Experience</h3>
+                    <p class="text-gray-600">Our programs blend academics with life skills, creativity, and moral values—helping children grow into confident and capable individuals.</p>
+                </div>
+                
+                <!-- Feature 3 -->
+                <div class="feature-card bg-white p-8 rounded-xl shadow-md border border-gray-100 transition-all">
+                    <div class="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mb-6">
+                        <i class="fas fa-chart-line text-amber-700 text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Community-Driven Changes</h3>
+                    <p class="text-gray-600">We work closely with parents, local leaders, and volunteers to create an environment that supports education and long-term transformation.</p>
+                </div>
+                
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="about" class="py-20 bg-gray-50">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">About <span class="text-amber-700">Basti Ki Pathshala</span> Foundation</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Lighting the Path to Change with us</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-center gap-8 mb-16">
+                <!-- who we are -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-amber-500 flex flex-col items-center text-center animate-fade-in" style="animation-delay: 0.1s;">
+                    <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold mb-6"><i class="fa-solid fa-chalkboard-user"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Who We Are</h3>
+                    <p class="text-gray-600 mb-4">Basti Ki Pathshala Foundation is a nonprofit dedicated to bringing quality education to children in slum communities. We work to break the cycle of poverty by empowering young minds with knowledge, skills, and hope for a brighter future.</p>
+                </div>
+                
+                <!-- approach -->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-amber-500 flex flex-col items-center text-center animate-fade-in" style="animation-delay: 0.3s;">
+                    <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold mb-6">2</div>
+                    <h3 class="text-xl font-bold mb-3">Our Approach</h3>
+                    <p class="text-gray-600 mb-4">We bring learning directly to underserved areas, combining academics with life skills and values. By working with families and communities, we ensure education becomes a lasting pathway to empowerment.</p>
+                </div>
+                
+                <!-- impact-->
+                <div class="bg-white p-8 rounded-xl shadow-md border-l-4 border-amber-500 flex flex-col items-center text-center animate-fade-in" style="animation-delay: 0.5s;">
+                    <div class="w-16 h-16 rounded-full bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold mb-6"><i class="fa-solid fa-hand-holding-heart"></i></div>
+                    <h3 class="text-xl font-bold mb-3">Our Impact</h3>
+                    <p class="text-gray-600 mb-4">At Basti Ki Pathshala Foundation, our impact is measured in lives transformed through education, with children gaining the skills to break free from poverty. We provide nutritious meals to support their learning, engage passionate volunteers and interns to drive our mission, and build strong community networks to ensure lasting change.</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="bg-amber-600 hover:bg-amber-700 text-white px-8 py-3 rounded-md font-medium transition-all inline-flex items-center">
+                    <i class="fas fa-play-circle mr-2"></i> Hear From Our Students
+                </button>
+            </div>
+        </div>
+    </section>
+
+    
+
+    <!-- About Us Section -->
+    <section id="about" class="py-20 bg-gray-900 text-white">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0 md:pr-10">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-6">Changing Lives Through  <span class="text-amber-300">Education</span> </h2>
+                    <p class="text-xl text-gray-300 mb-6">Since our inception, Basti Ki Pathshala Foundation has been on a mission to empower children in underserved communities.</p>
+                    <p class="text-gray-300 mb-8">From providing meals to nurturing future leaders, our journey is built on compassion, dedication, and community support.</p>
+                    
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <p class="text-4xl font-bold text-amber-300 mb-2">31,245</p>
+                            <p class="text-gray-300">Lives Changed</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-amber-300 mb-2">28,976</p>
+                            <p class="text-gray-300">Meals Served</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-amber-300 mb-2">19,854</p>
+                            <p class="text-gray-300">Interns</p>
+                        </div>
+                        <div>
+                            <p class="text-4xl font-bold text-amber-300 mb-2">10,989</p>
+                            <p class="text-gray-300">Supporters</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="animate-fade-in" style="animation-delay: 0.1s;">
+                            <img src="https://give.do/blog/wp-content/uploads/2023/11/5-NGOs-to-support-this-Childrens-Day-Give-blog.jpeg" alt="Restaurant interior with customers scanning QR code menus" class="rounded-lg">
+                        </div>
+                        <div class="animate-fade-in" style="animation-delay: 0.3s;">
+                            <img src="https://i.pinimg.com/originals/ad/bc/90/adbc90fc2f9025f97a62528bccb84d45.png" alt="Chef presenting food while customer views digital menu on phone" class="rounded-lg">
+                        </div>
+                        <div class="animate-fade-in col-span-2" style="animation-delay: 0.5s;">
+                            <img src="https://www.kalanjiyam.org/wp-content/uploads/2023/12/donate_banner.jpg" alt="Team of MenuQR employees working in modern office space" class="rounded-lg">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+  
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">Volunteer With  <span class="text-amber-700">Us</span></h2>
+                    <p class="text-xl text-gray-600"> Join hands with Basti Ki Pathshala Foundation to bring education, hope, and opportunities to children in underserved communities. 
+    Your time and skills can make a lasting difference.</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-md overflow-hidden">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 bg-gray-900 text-white p-8 md:p-12">
+                            <h3 class="text-2xl font-bold mb-6">Our Contact Information</h3>
+                            <div class="space-y-6">
+                                <div class="flex items-start">
+                                    <i class="fas fa-map-marker-alt mt-1 text-amber-300 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Address</h4>
+                                        <p class="text-gray-300">Delhi</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-phone-alt mt-1 text-amber-300 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Website</h4>
+                                        <p class="text-gray-300">https://bastikipathshala.org</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-start">
+                                    <i class="fas fa-envelope mt-1 text-amber-300 mr-4"></i>
+                                    <div>
+                                        <h4 class="font-semibold">Email</h4>
+                                        <p class="text-gray-300">Bastikipathshala@gmail.com</p>
+                                    </div>
+                                </div>
+                              
+                            </div>
+                        </div>
+                        
+                        <div class="md:w-1/2 p-8 md:p-12">
+                            <form id="volunteerForm" class="space-y-6">
+                                <div>
+                                    <label for="name" class="block text-gray-700 font-medium mb-2">Full Name</label>
+                                    <input type="text" id="name" name="name" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div>
+                                    <label for="email" class="block text-gray-700 font-medium mb-2">Email Address</label>
+                                    <input type="email" id="email" name="email" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div>
+                                    <label for="number" class="block text-gray-700 font-medium mb-2">Phone Number</label>
+                                    <input type="number" id="number" name="number" class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500">
+                                </div>
+                                <div>
+                                    <label for="message" class="block text-gray-700 font-medium mb-2">Why do you want to volunteer with us?</label>
+                                    <textarea id="message" name="message" rows="4" required class="w-full px-4 py-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-3 px-6 rounded-md font-medium transition-all">
+                                    Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+   
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Basti Ki Pathshala</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Careers</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Donate</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Contact</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Copyright</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-all">Join Us
+</a>
+                        </li>
+                    </ul></div></div></div></footer>
+                <script >
+                    document.getElementById("mobile-menu-button").addEventListener("click", function () {
+    document.getElementById("mobile-menu").classList.toggle("hidden");
+  });
+
+  document.getElementById("volunteerForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    alert("Message sent successfully!");
+  });
+                </script>
+                </body></html>
